@@ -3,7 +3,7 @@ import {
   type DefaultDocumentNodeResolver,
 } from "sanity/structure";
 import { Iframe, type IframeOptions } from "sanity-plugin-iframe-pane";
-import { Eye } from "lucide-react";
+import { Eye, ScrollText } from "lucide-react";
 import { apiVersion, draftModeRoute } from "../env";
 import { resolveDocumentProductionUrl } from "../lib/resolveProductionUrl";
 import { recipeType } from "../schemaTypes/recipe/recipeType";
@@ -51,7 +51,7 @@ export const defaultDocumentNode: DefaultDocumentNodeResolver = (
           .title("Preview"),
         S.view
           .component(DocumentsPane)
-          .icon(() => "📜")
+          .icon(ScrollText)
           .options({
             query: "*[references($id)]",
             params: { id: `_id` },
@@ -64,7 +64,7 @@ export const defaultDocumentNode: DefaultDocumentNodeResolver = (
         S.view.form().icon(DocumentIcon),
         S.view
           .component(DocumentsPane)
-          .icon(() => "📜")
+          .icon(ScrollText)
           .options({
             query:
               '*[_type == "recipe" && count((ingredients[]._ref)[@ in *[references($id)]._id]) > 0]',
@@ -78,7 +78,7 @@ export const defaultDocumentNode: DefaultDocumentNodeResolver = (
         S.view.form().icon(DocumentIcon),
         S.view
           .component(DocumentsPane)
-          .icon(() => "📜")
+          .icon(ScrollText)
           .options({
             query: "*[references($id)]",
             params: { id: `_id` },
@@ -91,7 +91,7 @@ export const defaultDocumentNode: DefaultDocumentNodeResolver = (
         S.view.form().icon(DocumentIcon),
         S.view
           .component(DocumentsPane)
-          .icon(() => "📜")
+          .icon(ScrollText)
           .options({
             query: '*[_type == "recipe" && references($id)]',
             params: { id: `_id` },
