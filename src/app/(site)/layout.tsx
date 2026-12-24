@@ -1,6 +1,7 @@
 import { Footer } from "@/components/Footer/Footer";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { Nav } from "@/components/Nav/Nav";
+import { UmamiAnalytics } from "@/components/UmamiAnalytics/UmamiAnalytics";
 import {
   getDynamicFetchOptions,
   sanityFetchMetadata,
@@ -175,6 +176,7 @@ export default async function RootLayout({
           <RootJsonLd />
         </Suspense>
         <Analytics />
+        <UmamiAnalytics />
         <Suspense>
           <SanityLive includeDrafts={draftModeEnabled} />
         </Suspense>
