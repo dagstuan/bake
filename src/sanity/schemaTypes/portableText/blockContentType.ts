@@ -1,5 +1,6 @@
 import { defineType, defineArrayMember, defineField } from "sanity";
 import { ImageIcon } from "@sanity/icons/Image";
+import { WarningOutlineIcon } from "@sanity/icons/WarningOutline";
 import { alertType } from "../alertType";
 import { baseBlockStyles } from "./baseBlockStyles";
 import { baseBlockLists } from "./baseBlockLists";
@@ -13,7 +14,7 @@ import { recipeTypeName } from "../recipe/constants";
 
 export const alertArrayMember = defineArrayMember({
   type: alertType.name,
-  icon: () => "⚠️",
+  icon: WarningOutlineIcon,
 });
 
 export const imageArrayMember = defineArrayMember({
